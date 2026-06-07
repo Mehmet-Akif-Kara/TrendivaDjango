@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8"><title>Şifremi Unuttum</title>
+    <style>body{background:#0f172a;color:#e2e8f0;font-family:sans-serif;text-align:center;padding:50px;} .box{background:#1e293b;padding:30px;border-radius:12px;max-width:400px;margin:0 auto;border:1px solid #334155;} input{width:100%;padding:10px;margin:10px 0;border-radius:5px;border:1px solid #10b981;background:#0f172a;color:white;box-sizing:border-box;} .btn{background:#10b981;color:#022c22;border:none;padding:12px;font-weight:bold;cursor:pointer;border-radius:5px;width:100%;}</style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="color:#10b981;">Şifre Sıfırlama</h2>
+        <p style="color:#94a3b8;font-size:14px;">Hesabınıza kayıtlı e-posta adresinizi girin, size bir sıfırlama bağlantısı gönderelim.</p>
+        <form method="POST">{% csrf_token %}{{ form.as_p }}<button type="submit" class="btn">Sıfırlama Linki Gönder</button></form>
+    </div>
+</body>
+</html>

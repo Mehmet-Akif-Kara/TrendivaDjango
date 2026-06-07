@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendiva Yönetim Paneli</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #0f172a; color: #e2e8f0; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        header { background-color: #1e293b; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #10b981; }
+        header a { text-decoration: none; color: #10b981; font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+        
+        .panel-container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .grid-layout { display: flex; flex-wrap: wrap; gap: 30px; margin-bottom: 40px; }
+        
+        .kutu { background-color: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; flex: 1; min-width: 300px; box-sizing: border-box; }
+        h2 { color: #10b981; margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+        
+        /* Grafiğin taşmaması için sınırlandırılmış kutu */
+        .chart-container { max-width: 350px; margin: 0 auto; }
+
+        /* Filtre ve Buton Tasarımları */
+        .filtre-grup { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .btn { background-color: #10b981; color: #022c22; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.3s; font-size: 14px; }
+        .btn:hover { background-color: #059669; color: white; }
+        .btn-ikincil { background-color: #334155; color: white; border: 1px solid #475569; }
+        .btn-ikincil:hover { background-color: #475569; }
+        .btn-sil { background-color: #ef4444; color: white; }
+        .btn-sil:hover { background-color: #b91c1c; }
+
+        /* Tablo Tasarımları */
+        .tablo-wrapper { overflow-x: auto; margin-top: 15px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th, td { padding: 12px; border-bottom: 1px solid #334155; }
+        th { background-color: #0f172a; color: #10b981; }
+        tr:hover { background-color: #1e293b; }
+        
+        /* MOBİL UYUMLULUK (Responsive) */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; text-align: center; padding: 20px; }
+            .grid-layout { flex-direction: column; }
+            .kutu { min-width: 100%; }
+        }
+
+        /* YAZDIRMA / PDF CSS AYARI (Sadece Rapor Kutusu Yazdırılır) */
+        @media print {
+            body { background: white; color: black; }
+            header, .no-print, .kutu:nth-child(2) { display: none !important; }
+            .kutu:nth-child(1) { border: none; width: 100%; background: white; color: black; }
+            th { color: black; border-bottom: 2px solid black; }
+            td { border-bottom: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/">TRENDİVA PANEL 🛠️</a>
+        <div class="no-print">
+            <span style="color: #94a3b8; margin-right: 15px;">Yetkili: <strong>{{ user.username }}</strong></span>
+            <a href="/" class="btn btn-ikincil">Mağazaya Git</a>
+            <a href="{% url 'cikis_yap' %}" class="btn btn-sil" style="padding: 8px 12px;">Çıkış</a>
+        </div>
+    </header>
+
+    <div class="panel-container">
+        
+        <div class="grid-layout">
+            <div class="kutu">
+                <h2>📋 Sipariş Raporları</h2>
+                <div class="filtre-grup no-print">
+                    <a href="?zaman=tum" class="btn btn-ikincil">Tüm Zamanlar</a>
+                    <a href="?zaman=bugun" class="btn btn-ikincil">Bugün</a>
+                    <a href="?zaman=bu_hafta" class="btn btn-ikincil">Bu Hafta</a>
+                    <button onclick="window.print()" class="btn" style="margin-left: auto; background-color: #3b82f6; color: white;">🖨️ Yazdır / PDF Yap</button>
+                </div>
+
+                <div class="tablo-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Müşteri / Adres</th>
+                                <th>Durum</th>
+                                <th>Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for siparis in siparisler %}
+                            <tr>
+                                <td>{{ siparis.siparis_tarihi|date:"d.m.Y H:i" }}</td>
+                                <td><strong>{{ siparis.isim_soyisim }}</strong><br><span style="font-size:12px; color:#94a3b8;">{{ siparis.adres }}</span></td>
+                                <td><span style="color: #f59e0b;">{{ siparis.durum }}</span></td>
+                                <td style="font-weight: bold; color: #10b981;">{{ siparis.toplam_tutar }} TL</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #94a3b8;">Belirtilen kriterde sipariş kaydı bulunamadı.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="kutu no-print">
+                <h2>📊 Süreç Analizi</h2>
+                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 20px;">Sistemdeki güncel sipariş aşamalarının grafik dağılımı:</p>
+                <div class="chart-container">
+                    <canvas id="siparisGrafik"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="kutu no-print">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 15px;">
+                <h2 style="border: none; margin: 0;">📦 Ürün Yönetimi (CRUD)</h2>
+                <a href="{% url 'urun_ekle' %}" class="btn">➕ Yeni Ürün Ekle</a>
+            </div>
+
+            <div class="tablo-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ürün Adı</th>
+                            <th>Fiyat</th>
+                            <th>Stok</th>
+                            <th style="text-align: center;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for urun in urunler %}
+                        <tr>
+                            <td>#{{ urun.id }}</td>
+                            <td><strong>{{ urun.isim }}</strong></td>
+                            <td style="color: #10b981; font-weight: bold;">{{ urun.fiyat }} TL</td>
+                            <td>{{ urun.stok }} Adet</td>
+                            <td style="text-align: center;">
+                                <a href="{% url 'urun_duzenle' urun.id %}" class="btn btn-ikincil" style="padding: 5px 10px; font-size: 12px;">✏️ Düzenle</a>
+                                <a href="{% url 'urun_sil' urun.id %}" class="btn btn-sil" style="padding: 5px 10px; font-size: 12px;" onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">🗑️ Sil</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const ctx = document.getElementById('siparisGrafik').getContext('2d');
+        const siparisGrafik = new Chart(ctx, {
+            type: 'pie', // Pasta grafiği seçildi
+            data: {
+                labels: ['Hazırlanıyor', 'Kargoya Verildi', 'Teslim Edildi'],
+                datasets: [{
+                    data: {{ grafik_veri|safe }},
+                    backgroundColor: ['#f59e0b', '#3b82f6', '#10b981'],
+                    borderColor: '#1e293b',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { labels: { color: '#e2e8f0', font: { family: 'Segoe UI' } } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

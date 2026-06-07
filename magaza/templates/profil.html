@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Profilim - Trendiva</title>
+    <style>
+        body { background-color: #0f172a; color: #e2e8f0; font-family: sans-serif; margin: 0; padding: 0; }
+        header { background-color: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #10b981; }
+        header a { text-decoration: none; color: #10b981; font-size: 32px; font-weight: bold; letter-spacing: 3px; }
+        .profil-container { max-width: 900px; margin: 50px auto; background-color: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; }
+        h1 { color: #10b981; border-bottom: 1px solid #334155; padding-bottom: 15px; margin-top: 0;}
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background-color: #0f172a; color: #10b981; }
+        tr:hover { background-color: #0f172a; }
+        .geri-don { display: inline-block; margin-top: 20px; color: #94a3b8; text-decoration: none; }
+        .geri-don:hover { color: #10b981; }
+        
+        /* DURUM ROZETLERİ (BADGES) */
+        .durum-badge { padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+        .durum-hazirlaniyor { background-color: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b; }
+        .durum-kargoda { background-color: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid #3b82f6; }
+        .durum-teslim { background-color: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; }
+    </style>
+</head>
+<body>
+
+    <header><a href="/">TRENDİVA</a></header>
+
+    <div class="profil-container">
+        <h1>Hoşgeldin, {{ user.username }} 👋</h1>
+        <p style="color: #94a3b8;">Aşağıdan geçmiş siparişlerinin durumunu takip edebilirsin.</p>
+
+        <h2>Sipariş Geçmişim</h2>
+        {% if siparisler %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sipariş Tarihi</th>
+                        <th>Teslim Edilecek İsim</th>
+                        <th>Durum</th>
+                        <th>Toplam Tutar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for siparis in siparisler %}
+                    <tr>
+                        <td>{{ siparis.siparis_tarihi|date:"d M Y - H:i" }}</td>
+                        <td>{{ siparis.isim_soyisim }}<br><span style="font-size: 11px; color:#94a3b8;">{{ siparis.adres }}</span></td>
+                        
+                        <!-- YENİ EKLENDİ: DURUM RENKLENDİRMESİ -->
+                        <td>
+                            {% if siparis.durum == 'Hazırlanıyor' %}
+                                <span class="durum-badge durum-hazirlaniyor">📦 Hazırlanıyor</span>
+                            {% elif siparis.durum == 'Kargoya Verildi' %}
+                                <span class="durum-badge durum-kargoda">🚚 Kargoya Verildi</span>
+                            {% else %}
+                                <span class="durum-badge durum-teslim">✅ Teslim Edildi</span>
+                            {% endif %}
+                        </td>
+                        
+                        <td style="color: #10b981; font-weight: bold; font-size: 18px;">{{ siparis.toplam_tutar }} TL</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="background: #0f172a; padding: 20px; border-radius: 5px; text-align: center;">Henüz hiç sipariş vermedin. Hadi mağazaya göz at!</p>
+        {% endif %}
+
+        <a href="/" class="geri-don">← Ana Sayfaya Dön</a>
+    </div>
+
+</body>
+</html>

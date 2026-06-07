@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Siparişi Tamamla</title>
+    <style>
+        body { background-color: #0f172a; color: #e2e8f0; font-family: sans-serif; text-align: center; padding: 50px; }
+        form { background-color: #1e293b; padding: 30px; border-radius: 12px; max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px;}
+        input, textarea { padding: 10px; border-radius: 5px; border: 1px solid #10b981; background: #0f172a; color: white; }
+        .btn { background-color: #10b981; color: #022c22; border: none; padding: 15px; font-weight: bold; cursor: pointer; border-radius: 5px;}
+    </style>
+</head>
+<body>
+    <h1>Teslimat Bilgileri</h1>
+    <h2 style="color: #10b981;">Ödenecek Tutar: {{ toplam_tutar }} TL</h2>
+    <form method="POST">
+        {% csrf_token %} <!-- Django'nun süper güvenlik önlemi! (Hocalara bundan kesin bahset) -->
+        <input type="text" name="isim" placeholder="Adınız ve Soyadınız" required>
+        <textarea name="adres" placeholder="Açık Adresiniz" rows="4" required></textarea>
+        <button type="submit" class="btn">Siparişi Onayla ve Bitir</button>
+    </form>
+</body>
+</html>

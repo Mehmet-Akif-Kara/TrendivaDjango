@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Şifre Belirle - Trendiva</title>
+    <style>
+        body { background-color: #0f172a; color: #e2e8f0; font-family: sans-serif; text-align: center; padding: 50px; }
+        .form-container { background-color: #1e293b; padding: 40px; border-radius: 12px; max-width: 400px; margin: 0 auto; border: 1px solid #334155; }
+        h2 { color: #10b981; margin-top: 0; }
+        .btn { background-color: #10b981; color: #022c22; border: none; padding: 15px; font-weight: bold; cursor: pointer; border-radius: 5px; width: 100%; margin-top: 20px; font-size: 16px;}
+        .btn:hover { background-color: #059669; color: white;}
+        input { background-color: #0f172a; color: white; border: 1px solid #10b981; padding: 10px; border-radius: 5px; width: 90%; margin-bottom: 10px;}
+        ul { text-align: left; color: #ef4444; font-size: 12px; list-style-type: none; padding: 0; margin: 5px 0 15px 0; }
+        p { font-size: 14px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Yeni Şifre Belirle</h2>
+        <p>Lütfen hesabınız için yeni ve güçlü bir şifre tanımlayın.</p>
+        
+        <form method="POST">
+            {% csrf_token %} <!-- Güvenlik anahtarını buraya ekledik -->
+            {{ form.as_p }}
+            <button type="submit" class="btn">Şifremi Güncelle</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+venv/
+*.pyc
+__pycache__/
+---
+
+### 🌐 2. ADIM: GitHub'da Depo (Repository) Açma
+1. [github.com](https://github.com) adresine gir ve giriş yap.
+2. Sağ üstteki **`+`** ikonuna tıkla ve **`New repository`** seçeneğini seç.
+3. Açılan sayfada:
+   * **Repository name:** `TrendivaDjango` yaz.
+   * **Public / Private:** Hocanın görmesini istiyorsan **Public** (Herkes görebilir) seçeneğini işaretle.
+   * Alttaki *Add a README file*, *Add .gitignore* gibi seçeneklerin hiçbirini **işaretleme** (çünkü biz zaten kendimiz oluşturduk).
+4. En alttaki yeşil **`Create repository`** butonuna bas.
+
+Karşına boş bir sayfa gelecek ve orada `...or push an existing repository from the command line` başlığı altında siyah kodlar belirecek. O sayfa öylece açık kalsın.
+
+---
+
+### 💻 3. ADIM: Kodları Terminalden GitHub'a Gönderme
+Şimdi VS Code'daki terminaline gel (veya projenin açık olduğu siyah komut satırına) ve şu kodları sırayla yapıştırıp `Enter`'a bas:
+
+**1. Git'i Projede Aktif Etme:**
+```bash
+git init
